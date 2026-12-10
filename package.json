@@ -1,0 +1,63 @@
+{
+  "name": "@astramindapp/composio",
+  "version": "0.1.0",
+  "description": "Long-term memory for Composio agents: MIND recall, remember and query as Composio local tools / a local toolkit, for any Composio provider (OpenAI, Vercel AI SDK, LangChain, Mastra and more).",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p .",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "tsc -p examples && vitest run test/unit.test.ts",
+    "test:live": "vitest run test/live.test.ts --testTimeout=180000 --hookTimeout=180000",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "composio",
+    "composio-toolkit",
+    "custom-tools",
+    "agent",
+    "ai-agent",
+    "memory",
+    "long-term-memory",
+    "mind",
+    "knowledge-graph",
+    "tools"
+  ],
+  "author": "Astra AI <https://m-i-n-d.ai>",
+  "license": "MIT",
+  "homepage": "https://github.com/theastraway/mind-composio#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theastraway/mind-composio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/theastraway/mind-composio/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "@composio/core": ">=0.34.0 <1",
+    "zod": ">=4.1.13 <5"
+  },
+  "devDependencies": {
+    "@composio/core": "^0.34.0",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  }
+}
